@@ -1,1 +1,22 @@
-Welcome to the CfdiUtils wiki!
+`eclipxe/CfdiUtils` es una librería para trabajar con CFDI versiones 3.2 y 3.3.
+
+Mira el archivo [README.md](https://github.com/eclipxe13/CfdiUtils/blob/master/README.md)
+para información rápida (en inglés)
+
+Esta librería provee métodos rápidos y objetos de ayuda para trabajar con archivos CFDI version 3.2 y 3.3.
+- [Almacenamiento local de recursos del SAT](XmlRetriever.md)
+- [Crear un CFDI 3.3](Crear-cfdi33.md)
+- [Validar un CFDI 3.3](Validar-cfdi33.md)
+- [Leer un CFDI 3.2 y 3.3](Leer-cfdi.md)
+- [Certificados](Certificado.md)
+- [Generación de cadena original](CadenaOriginal.md)
+- [Acerca de la estructura de datos interna `Nodes`](Nodes.md)
+
+
+Existen otros proyectos que te pueden interesar:
+
+- https://github.com/eclipxe13/XmlResourceRetriever/ (dependencia)
+- https://github.com/eclipxe13/XmlSchemaValidator/ (dependencia)
+- https://github.com/eclipxe13/buzoncfdi-cfdireader (útil para validar CFDI 3.2)
+- https://github.com/eclipxe13/cfdi (abandonado)
+- https://github.com/orlandocharles/cfdi/ (abandonado)
