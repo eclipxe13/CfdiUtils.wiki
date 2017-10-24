@@ -11,6 +11,7 @@ Esta librería provee métodos rápidos y objetos de ayuda para trabajar con arc
 - [Certificados](Certificado.md)
 - [Generación de cadena original](CadenaOriginal.md)
 - [Acerca de la estructura de datos interna `Nodes`](Nodes.md)
+- [Acerca de la estructura de datos interna `Elements`](Elements.md)
 
 
 Existen otros proyectos que te pueden interesar:
