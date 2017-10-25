@@ -5,41 +5,19 @@ Esta librería provee recursos para realizar validaciones en el espacio de nombr
 Se busca que al validar no solo se reporten las validaciones con error, también se reportan aquellas
 exitosas, las que tienen una advertencia y las correctas, incluso algunas podrían contener hasta una explicación.
 
-A diferencia de los mensajes de error de toda la librería,
-todos los mensajes de las validaciones están en español,
-por lo que pueden usar directamente en tu aplicación.
+A diferencia de los mensajes de error de toda la librería, todos los mensajes de las validaciones están en español.
 
 El espacio de nombres contiene un validador `MultiValidator`
 que comúnmente se genera con una fábrica `MultiValidatorFactory`.
 Gracias a este proceso validar documentos creados o recibidos es muy sencillo.
 
-```php
-<?php
-use CfdiUtils\Validate\MultiValidatorFactory;
-use CfdiUtils\Validate\Hydrater;
-use CfdiUtils\Nodes\XmlNodeUtils;
-use \CfdiUtils\Validate\Asserts;
+Si quieres contribuir este es el lugar indicado!
 
-$content = file_get_contents('cfdi33.xml');
-$node = XmlNodeUtils::nodeFromXmlString($content);
+### Validación de documentos creados
 
-$hydrater = new Hydrater();
+Si se está creando un documento usando la clase `CfdiUtils\CfdiCreator33`
+entonces se puede validar usando el método `validate(): Asserts`, por ejemplo:
 
-$factory = new MultiValidatorFactory();
-$multiValidator = $factory->newReceived33();
-
-$multiValidator->hydrate($hydrater);
-
-$asserts = new Asserts();
-$multiValidator->validate($node, $asserts);
-
-$asserts->hasErrors(); // devuelve verdadero en caso de error
-``` 
-
-Tal vez no es tan sencillo validar un CFDI recibido... buscaré la forma de simplificarlo, lo prometo.
-
-Validar un CFDI que se está creando con `CfdiCreator33` sí es sencillo.
-Basta con:
 ```php
 <?php
 /** @var \CfdiUtils\CfdiCreator33 $creator */
@@ -47,8 +25,25 @@ $asserts = $creator->validate();
 $asserts->hasErrors(); // devuelve verdadero en caso de error
 ``` 
 
+### Validación de documentos recibidos
 
-Si quieres contribuir este es el lugar indicado!
+Para esta validar un documento recibido se puede utilizar la clase `CfdiUtils\CfdiValidator33`, por ejemplo:
+
+```php
+<?php
+use CfdiUtils\CfdiValidator33;
+
+$cfdiFile = '... ubicación del archivo xml del cfdi ...';
+
+$validator = new CfdiValidator33();
+$asserts = $validator->validateXml(file_get_contents($cfdiFile));
+$asserts->hasErrors(); // devuelve verdadero en caso de error
+```
+
+Un objeto de tipo `CfdiValidator33` contiene un `XmlResolver`.
+Si se elimina entonces algunos validadores no realizarán el proceso o bien saldrán a internet a encontrar
+los recursos que necesitan. Por omisión se crea un nuevo `XmlResolver` pero puede ser establecido
+desde su contructor o bien con el método `setXmlResolver`. 
 
 
 ### ValidatorInterface
@@ -92,5 +87,3 @@ foreach ($asserts as $assert) {
     echo $assert, "\n";
 }
 ``` 
-
-
