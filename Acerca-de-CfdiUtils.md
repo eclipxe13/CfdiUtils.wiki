@@ -1,9 +1,12 @@
 `eclipxe/CfdiUtils` es una librería para trabajar con CFDI versiones 3.2 y 3.3.
 
-La motivación de crear esta librería es contribuir
+La motivación de crear esta librería es contar con una utilería flexible, rápida y confiable
+para trabajar con CFDI. Se pretende que se utilice por la comunidad de PHP México, en proyectos privados
+y en proyectos libres como el futuro "BuzonCFDI". 
 
 Esta librería se ha liberado como software libre para ayudar a otros desarrolladores a trabajar con
-CFDI y también para obtener tu ayuda, todo con lo que pouedas contibuir será bien apreciado. 
+CFDI y también para obtener su ayuda, todo lo que la comunidad pueda contibuir será bien apreciado. 
+
 
 ### Copyright and License
 
