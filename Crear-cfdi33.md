@@ -21,7 +21,10 @@ Esta clase es una especie de pegamento de todas las pequeñas utilerías y estru
    en el comprobante, si no se pasó el objeto entonces lo fabrica con `buildSumasConceptos()`.
 - `addSello(string $key, string $passPhrase = '')`: Realiza el procedimiento de firma con la llave primaria y
    almacena el valor de dicha llave en base64 en el atributo `Sello`.
-- `validate(): Asserts`: Crea un validador que verifica la estructura XML contra su archivo XSD y realiza validaciones adicionales.
+   Si el certificado existe como un objeto `Certificado` entonces este método también valida que la llave primaria
+   pertenece al certificado y genera una excepción si no es así.
+- `validate(): Asserts`: Crea un validador que verifica la estructura XML contra su archivo XSD
+   y realiza validaciones adicionales. Consulta la [documentación de validaciones](Validar-cfdi33.md) para más información.
 
 
 ### Resolvedor de recursos XML
@@ -76,7 +79,7 @@ $comprobante->addConcepto([
 $creator->addSumasConceptos(2);
 
 // método de ayuda para generar el sello (obtener la cadena de origen y firmar con la llave privada)
-$creator->addSello('file:// ... ruta para mi archivo key convertido a PEM ...');
+$creator->addSello('file:// ... ruta para mi archivo key convertido a PEM ...', 'contraseña de la llave');
 
 // método de ayuda para validar usando las validaciones estándar de creación de la librería
 $asserts = $creator->validate();
