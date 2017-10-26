@@ -11,6 +11,8 @@ El espacio de nombres contiene un validador `MultiValidator`
 que comúnmente se genera con una fábrica `MultiValidatorFactory`.
 Gracias a este proceso validar documentos creados o recibidos es muy sencillo.
 
+Revisa la lista de [validadores estándar para CFDI 3.3](Validadores-Estandar-33)
+
 Si quieres contribuir este es el lugar indicado!
 
 ### Validación de documentos creados
