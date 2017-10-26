@@ -70,3 +70,4 @@ y las valida contra la información del comprobante y el nodo principal de impue
 - SUMAS09: Todos los impuestos retenidos existen en el comprobante
 - SUMAS10: Todos los valores de los impuestos retenidos conciden con el comprobante
 - SUMAS11: No existen más nodos de impuestos trasladados en el comprobante de los que se han calculado
+- SUMAS12: El cálculo del descuento debe ser menor o igual al cálculo del subtotal
