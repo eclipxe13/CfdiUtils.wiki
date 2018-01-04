@@ -17,19 +17,84 @@ validadores dentro de un objeto `MultiValidator`.
 
 Valida que los atributos no tengan más del máximo número de decimales que permite la moneda,
 esto incluye los ceros a la izquierda. Si la moneda no es USD, EUR, MXN o XXX entonces todos los estados son NONE.
-- MONDEC01: El subtotal del comprobante no contiene más de los decimales de la moneda (req)
-- MONDEC02: El descuento del comprobante no contiene más de los decimales de la moneda
-- MONDEC03: El total del comprobante no contiene más de los decimales de la moneda  (req)
-- MONDEC04: El total de impuestos trasladados no contiene más de los decimales de la moneda
-- MONDEC05: El total de impuestos retenidos no contiene más de los decimales de la moneda
-- MONDEC06: Todos los importes de los traslados no contienen más de los decimales de la moneda (req)
-- MONDEC07: Todos los importes de las retenciones no contienen más de los decimales de la moneda (req)
+- MONDEC01: El subtotal del comprobante no contiene más de los decimales de la moneda (CFDI33106)
+- MONDEC02: El descuento del comprobante no contiene más de los decimales de la moneda (CFDI33111)
+- MONDEC03: El total del comprobante no contiene más de los decimales de la moneda
+- MONDEC04: El total de impuestos trasladados no contiene más de los decimales de la moneda (CFDI33182)
+- MONDEC05: El total de impuestos retenidos no contiene más de los decimales de la moneda (CFDI33180)
 
 
 ### ComprobanteFormaPago
 
 Valida que exista si no existe el complemento de pagos y que no exista si existe el complemento de pagos
-- FORMAPAGO01: Si existe el complemento para recepción de pagos el campo FormaPago no debe existir
+- FORMAPAGO01: El campo forma de pago no debe existir cuando existe el complemento para recepción de pagos (CFDI33103)
+
+
+### ComprobanteImpuestos
+
+Valida el nodo impuestos del comprobante
+- COMPIMPUESTOSC01: Si existe el nodo impuestos entonces debe incluir el total de traslados y/o el total de retenciones
+- COMPIMPUESTOSC02: Si existe al menos un traslado entonces debe existir el total de traslados
+- COMPIMPUESTOSC03: Si existe al menos una retención entonces debe existir el total de retenciones
+
+
+### ComprobanteMetodoPago
+
+Validaciones específicas relacionadas con el método de pago
+- METPAG01: Si el tipo de documento es T, P ó N, entonces el metodo de pago no debe existir (CFDI33123, CFDI33124)
+- METPAG02: Si el tipo de documento es I ó E, entonces el metodo de pago debe ser "PUE" o "PPD" (CFDI33121, CFDI33122)
+
+
+### ComprobanteTipoCambio
+
+Valida que:
+- TIPOCAMBIO01: La moneda exista y no tenga un valor vacío
+- TIPOCAMBIO02: Si la moneda es "MXN", entonces el tipo de cambio debe ser "1" o no debe existir (CFDI33113)
+- TIPOCAMBIO03: Si la moneda es "XXX", entonces el tipo de cambio no debe existir (CFDI33115)
+- TIPOCAMBIO04: Si la moneda no es "MXN" ni "XXX", entonces el tipo de cambio entonces
+  el tipo de cambio debe seguir el patrón [0-9]{1,18}(.[0-9]{1,6})? (CFDI33114, CFDI33117)
+
+
+### ComprobanteTipoDeComprobante
+
+Realiza diferentes validaciones relacionadas con el tipo de comprobante:
+- TIPOCOMP01: Si el tipo de comprobante es T, P ó N, entonces no debe existir las condiciones de pago
+- TIPOCOMP02: Si el tipo de comprobante es T, P ó N, entonces no debe existir la definición de impuestos (CFDI33179)
+- TIPOCOMP03: Si el tipo de comprobante es T, P ó N, entonces no debe existir la forma de pago
+- TIPOCOMP04: Si el tipo de comprobante es T, P ó N, entonces no debe existir el método de pago (CFDI33123)
+- TIPOCOMP05: Si el tipo de comprobante es T ó P, entonces no debe existir el descuento del comprobante (CFDI33110)
+- TIPOCOMP06: Si el tipo de comprobante es T ó P, entonces no debe existir el descuento de los conceptos (CFDI33179)
+- TIPOCOMP07: Si el tipo de comprobante es T ó P, entonces el subtotal debe ser cero (CFDI33108)
+- TIPOCOMP08: Si el tipo de comprobante es T ó P, entonces el total debe ser cero
+- TIPOCOMP09: Si el tipo de comprobante es I, E ó N, entonces el valor unitario de todos los conceptos debe ser mayor que cero
+- TIPOCOMP010: Si el tipo de comprobante es N, entonces la moneda debe ser MXN
+
+
+### ComprobanteTotal
+
+- TOTAL01: El atributo Total existe, no está vacío y cumple con el patrón [0-9]+(.[0-9]+)?
+
+
+### ConceptoDescuento
+
+Estas validaciones son exclusivas del atributo descuento del concepto:
+- CONCEPDESC01: Si existe el atributo descuento, entonces debe ser menor o igual que el subtotal y mayor o igual que cero (CFDI33109)
+
+
+### ConceptoImpuestos
+
+Estas validaciones son exclusivas del nodo impuestos del concepto:
+- CONCEPIMPC01: El nodo impuestos de un concepto debe incluir traslados y/o retenciones (CFDI33152)
+- CONCEPIMPC02: Los traslados de los impuestos de un concepto deben tener una base y ser mayor a cero (CFDI33154)
+- CONCEPIMPC03: No se debe registrar la tasa o cuota ni el importe cuando el tipo de factor de traslado es exento (CFDI33157)
+ - CONCEPIMPC04: Se debe registrar la tasa o cuota y el importe cuando el tipo de factor de traslado es tasa o cuota (CFDI33158)
+- CONCEPIMPC05: Las retenciones de los impuestos de un concepto deben tener una base y ser mayor a cero (CFDI33154)
+- CONCEPIMPC06: Las retenciones de los impuestos de un concepto deben tener un tipo de factor diferente de exento (CFDI33166)
+
+
+### EmisorRegimenFiscal
+
+- REGFIS01: El régimen fiscal contenga un valor apropiado según el tipo de RFC emisor (CFDI33130 y CFDI33131)
 
 
 ### FechaComprobante
@@ -40,6 +105,13 @@ Valida que la fecha del comprobante:
     - La fecha en el futuro se puede configurar a un valor determinado
     - La fecha en el futuro es por defecto el momento de validación más una tolerancia
     - La tolerancia puede ser configurada y es por defecto 300 segundos
+
+
+### ReceptorResidenciaFiscal
+
+- RESFISC01: Si el RFC no es XEXX010101000, entonces la residencia fiscal no debe existir (CFDI33134)
+- RESFISC02: Si el RFC sí es XEXX010101000 y existe el complemento de comercio exterior, entonces la residencia fiscal debe establecerse y no puede ser "MEX" (CFDI33135 y CFDI33136)
+- RESFISC03: Si el RFC sí es XEXX010101000 y se registró el número de registro de identificación fiscal, entonces la residencia fiscal debe establecerse y no puede ser "MEX" (CFDI33135 y CFDI33136)
 
 
 ### SelloDigitalCertificado
@@ -71,3 +143,8 @@ y las valida contra la información del comprobante y el nodo principal de impue
 - SUMAS10: Todos los valores de los impuestos retenidos conciden con el comprobante
 - SUMAS11: No existen más nodos de impuestos trasladados en el comprobante de los que se han calculado
 - SUMAS12: El cálculo del descuento debe ser menor o igual al cálculo del subtotal
+
+
+### TimbreFiscalDigitalVersion
+
+- TFDVERSION01: Si existe el complemento timbre fiscal digital, entonces su versión debe ser 1.1
