@@ -4,7 +4,7 @@ Mira el archivo [README.md](https://github.com/eclipxe13/CfdiUtils/blob/master/R
 para información rápida (en inglés).
 
 Esta librería provee métodos rápidos y objetos de ayuda para trabajar con archivos CFDI version 3.2 y 3.3.
-- [Almacenamiento local de recursos del SAT](XmlResolver.md)
+- [Almacenamiento local de recursos del SAT](XmlResolver)
 - [Crear un CFDI 3.3](Crear-cfdi33.md)
 - [Validar un CFDI 3.3](Validar-cfdi33.md)
 - [Leer un CFDI 3.2 y 3.3](Leer-cfdi.md)
