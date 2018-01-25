@@ -24,7 +24,7 @@ Esta clase es una especie de pegamento de todas las pequeñas utilerías y estru
    Si el certificado existe como un objeto `Certificado` entonces este método también valida que la llave primaria
    pertenece al certificado y genera una excepción si no es así.
 - `validate(): Asserts`: Crea un validador que verifica la estructura XML contra su archivo XSD
-   y realiza validaciones adicionales. Consulta la [documentación de validaciones](Validar-cfdi33.md) para más información.
+   y realiza validaciones adicionales. Consulta la [documentación de validaciones](Validar-cfdi33) para más información.
 
 
 ### Resolvedor de recursos XML
