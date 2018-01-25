@@ -24,7 +24,7 @@ Esta clase es una especie de pegamento de todas las pequeñas utilerías y estru
    Si el certificado existe como un objeto `Certificado` entonces este método también valida que la llave primaria
    pertenece al certificado y genera una excepción si no es así.
 - `validate(): Asserts`: Crea un validador que verifica la estructura XML contra su archivo XSD
-   y realiza validaciones adicionales. Consulta la [documentación de validaciones](Validar-cfdi33) para más información.
+   y realiza validaciones adicionales. Consulta la [documentación de validaciones](Validar-cfdi33.md) para más información.
 
 
 ### Resolvedor de recursos XML
@@ -87,4 +87,78 @@ $asserts->hasErrors(); // contiene si hay o no errores
 
 // método de ayuda para generar el xml y guardar los contenidos en un archivo
 $creator->saveXml('... lugar para almacenar el cfdi ...');
-``` 
+```
+
+
+### Orden de los nodos de un CFDI
+
+A pesar de tratarse de una estructura XML el SAT por las reglas impuestas en los
+archivos XSD ha puesto reglas de aparición de nodos.
+
+Por lo anterior esta estructura presentará error porque el nodo `Receptor`
+debe ir después del nodo `Emisor`:
+```xml
+<cfdi:Comprobante>
+    <cfdi:Receptor/>
+    <cfdi:Emisor/>
+</cfdi:Comprobante>
+```
+
+Hasta este momento no he creado la solución para reordenar los nodos.
+Esto nos lleva a que, el siguiente código presentará XML incorrecto
+porque el nodo `Emisor` es creado antes que el nodo `CfdiRelacionados`:
+
+```php
+<?php
+$certificado = new \CfdiUtils\Certificado\Certificado('... ubicación archivo CER');
+$comprobanteAtributos = [
+    'Serie' => 'XXX',
+    'Folio' => '0000123456',
+    // y otros atributos más...
+];
+$creator = new \CfdiUtils\CfdiCreator33($comprobanteAtributos, $certificado);
+
+$comprobante = $creator->comprobante();
+
+$comprobante->addCfdiRelacionado();
+```
+
+El nodo `Emisor` es creado antes que el nodo `CfdiRelacionados` porque en el
+constructor de `CfdiCreator33` estamos pasando ya el `$certificado`.
+Esto lleva a que la estructura interna del elemento `Comprobante`
+tenga en como **primer hijo** al nodo `Emisor` con los datos del certificado.
+Después se le agrega el elemento `CfdiRelacionado` al usar `addCfdiRelacionado`
+por lo que el **segundo hijo** será `CfdiRelacionados` y producirá una salida
+que no será correcta como:
+
+```xml
+<cfdi:Comprobante>
+    <cfdi:Emisor/>
+    <cfdi:CfdiRelacionados/>
+</cfdi:Comprobante>
+```
+
+Para corregir este problema (en lo que fabrico una solución) les recomiendo
+simplemente usar los nodos en el orden que deben ser creados,
+el ejemplo incorrecto quedaría como:
+
+```php
+<?php
+$certificado = new \CfdiUtils\Certificado\Certificado('... ubicación archivo CER');
+$comprobanteAtributos = [
+    'Serie' => 'XXX',
+    'Folio' => '0000123456',
+    // y otros atributos más...
+];
+// omitir el certificado en el constructor
+$creator = new \CfdiUtils\CfdiCreator33($comprobanteAtributos);
+
+$comprobante = $creator->comprobante();
+
+$comprobante->addCfdiRelacionado();
+
+$comprobante->addEmisor();
+
+// poner el certificado después de haber puesto el CfdiRelacionado
+$creator->putCertificado($certificado);
+```

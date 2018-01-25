@@ -87,7 +87,7 @@ Estas validaciones son exclusivas del nodo impuestos del concepto:
 - CONCEPIMPC01: El nodo impuestos de un concepto debe incluir traslados y/o retenciones (CFDI33152)
 - CONCEPIMPC02: Los traslados de los impuestos de un concepto deben tener una base y ser mayor a cero (CFDI33154)
 - CONCEPIMPC03: No se debe registrar la tasa o cuota ni el importe cuando el tipo de factor de traslado es exento (CFDI33157)
- - CONCEPIMPC04: Se debe registrar la tasa o cuota y el importe cuando el tipo de factor de traslado es tasa o cuota (CFDI33158)
+- CONCEPIMPC04: Se debe registrar la tasa o cuota y el importe cuando el tipo de factor de traslado es tasa o cuota (CFDI33158)
 - CONCEPIMPC05: Las retenciones de los impuestos de un concepto deben tener una base y ser mayor a cero (CFDI33154)
 - CONCEPIMPC06: Las retenciones de los impuestos de un concepto deben tener un tipo de factor diferente de exento (CFDI33166)
 
@@ -143,6 +143,29 @@ y las valida contra la información del comprobante y el nodo principal de impue
 - SUMAS10: Todos los valores de los impuestos retenidos conciden con el comprobante
 - SUMAS11: No existen más nodos de impuestos trasladados en el comprobante de los que se han calculado
 - SUMAS12: El cálculo del descuento debe ser menor o igual al cálculo del subtotal
+
+
+### TimbreFiscalDigitalSello
+
+Posiblemente este es el **validador más importante** porque se encarga de comprobar que
+el CFDI no fue modificado después de haber sido sellado.
+
+- TFDSELLO01: El Sello SAT del Timbre Fiscal Digital corresponde al certificado SAT
+
+Esto lo hace de la siguiente forma:
+1. Obtiene el TimbreFiscalDigital, si no existe entonces no hay qué validar.
+1. Se asegura que sea versión 1.1.
+1. Se asegura que cuente con SelloCFD y que coincida con el Sello del comprobante.
+1. Se asegura que NoCertificadoSAT.
+1. Obtiene el certificado con el que fue sellado desde el sitio del SAT `https://rdc.sat.gob.mx/`
+   Si no se pudo obtener el resultado será de error.
+1. Fabrica la cadena de origen del TimbreFiscalDigital.
+1. Verifica que el sello corresponde con la cadena de origen usando el certificado.
+
+Es posible que un emisor intente modificar el comprobante, simplemente altera el contenido
+sin modificar el TimbreFiscalDigital ni el atributo Sello del comprobante.
+En ese caso este validador no marcará error, pero sí lo hará el validador `SelloDigitalCertificado`
+al encontrar que el Sello del comprobante no coincide con la cadena de origen.
 
 
 ### TimbreFiscalDigitalVersion
