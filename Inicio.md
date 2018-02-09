@@ -8,11 +8,12 @@ Esta librería provee métodos rápidos y objetos de ayuda para trabajar con arc
 - [Crear un CFDI 3.3](Crear-cfdi33)
 - [Validar un CFDI 3.3](Validar-cfdi33)
 - [Leer un CFDI 3.2 y 3.3](Leer-cfdi)
+- [Limpieza de un CFDI 3.2 y 3.3](Limpieza-de-Cfdi)
 - [Certificados](Certificado)
 - [Consultar estado de un CFDI](Consultar-estado-de-un-CFDI)
 - [Generación de cadena original](Cadena-Original)
-- [Acerca de la estructura de datos interna `Nodes`](Nodes)
-- [Acerca de la estructura de datos interna `Elements`](Elements)
+- [Estructura de datos `Nodes`](Nodes)
+- [Estructura de datos `Elements`](Elements)
 
 
 Existen otros proyectos que te pueden interesar:
