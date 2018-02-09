@@ -90,6 +90,14 @@ $creator->saveXml('... lugar para almacenar el cfdi ...');
 ```
 
 
+### Formación de el texto de los códigos QR.
+
+La formación del texto que se incluye en los códigos QR tiene reglas específicas
+y puede utilizarse el objeto `\CfdiUtils\ConsultaCfdiSat\RequestParameters`
+para obtener la representación impresa.
+
+
+
 ### Orden de los nodos de un CFDI
 
 A pesar de tratarse de una estructura XML el SAT por las reglas impuestas en los

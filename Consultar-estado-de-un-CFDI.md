@@ -1,6 +1,6 @@
 El SAT cuenta con un webservice para consultar el estado de un CFDI.
 
-Servicio: https://consultaqr.facturaelectronica.sat.gob.mx/ConsultaCFDIService.svc?singleWsdl 
+Servicio: https://consultaqr.facturaelectronica.sat.gob.mx/ConsultaCFDIService.svc?singleWsdl
 Documentación: ftp://ftp2.sat.gob.mx/asistencia_servicio_ftp/publicaciones/cfdi/WS_ConsultaCFDI.pdf
 
 Para poderlo consumir se han implementado varias clases dentro del espacio de nonbres `\CfdiUtils\ConsultaCfdiSat`.
@@ -21,6 +21,25 @@ Este código tiene diferentes representaciones para diferentes versiones, entre 
 - El orden de los componentes cambian de la versión 3.2 a la versión 3.3
 
 Por lo anterior, al construir la cadena de consulta, dependemos de la versión del CFDI.
+
+
+#### Acerca del total en la expresión impresa en CFDI 3.3
+
+El SAT extablece en el Anexo 20 que el total se debe expresar como:
+- Total del comprobante máximo a 25 posiciones
+- 18 posiciones para los enteros
+- 1 para caracter `"."`
+- 6 para los decimales
+- Se deben omitir los ceros no significativos
+- Precedido por el texto `"&tt="`
+- Todo el conjunto va de 7 a 29 posiciones
+
+Por lo anterior, al excluir los ceros no significativos, no considerar como
+no significativo si el grupo (decimal o entero) no existe, por ejemplo:
+
+Si el total es por 99 centavos entonces la expresión deberá ser `&tt=0.99`
+Si el total es por 1 peso entonces la expresión deberá ser `&tt=1.0`
+Si el total es por cero entonces la expresión deberá ser `&tt=0.0`
 
 
 ### Configuración de la consulta
@@ -79,7 +98,7 @@ $request = new RequestParameters(
     'COSC8001137NA', // rfc receptor
     '1,234.5678', // total (puede contener comas de millares)
     'CEE4BE01-ADFA-4DEB-8421-ADD60F0BEDAC', // UUID
-    '... abcfe/1234==' // sello 
+    '... abcfe/1234==' // sello
 );
 
 $service = new WebService();
@@ -97,6 +116,6 @@ $response->getCfdi(); // Cancelado
 ### Posibles futuros cambios
 
 Usar alguna librería como https://github.com/phpro/soap-client en lugar de la extensión SOAP de PHP.
-Esto llevaría llevar a mejores opciones de configuración como establecer un proxy o generar consultas asíncronas. 
+Esto podría llevar a mejores opciones de configuración como establecer un proxy o generar consultas asíncronas.
 
 Crear un objeto que permita, a partir de un contenido XML, generar objeto `RequestParameters` apropiado.
