@@ -101,7 +101,7 @@ para obtener la representación impresa.
 ### Orden de los nodos de un CFDI
 
 A pesar de tratarse de una estructura XML el SAT por las reglas impuestas en los
-archivos XSD ha puesto reglas de aparición de nodos.
+archivos XSD ha puesto reglas de orden de aparición de nodos.
 
 Por lo anterior esta estructura presentará error porque el nodo `Receptor`
 debe ir después del nodo `Emisor`:
@@ -112,61 +112,9 @@ debe ir después del nodo `Emisor`:
 </cfdi:Comprobante>
 ```
 
-Hasta este momento no he creado la solución para reordenar los nodos.
-Esto nos lleva a que, el siguiente código presentará XML incorrecto
-porque el nodo `Emisor` es creado antes que el nodo `CfdiRelacionados`:
+Cuando se está usando el espacio de nombres `CfdiUtils\Elements` las estructuras conocen el
+orden en el que deben existir nos nodos, por lo que no es necesario preocuparse por el orden de aparición.
+Esta mejora fue introducida en la versión 2.4.0.
 
-```php
-<?php
-$certificado = new \CfdiUtils\Certificado\Certificado('... ubicación archivo CER');
-$comprobanteAtributos = [
-    'Serie' => 'XXX',
-    'Folio' => '0000123456',
-    // y otros atributos más...
-];
-$creator = new \CfdiUtils\CfdiCreator33($comprobanteAtributos, $certificado);
-
-$comprobante = $creator->comprobante();
-
-$comprobante->addCfdiRelacionado();
-```
-
-El nodo `Emisor` es creado antes que el nodo `CfdiRelacionados` porque en el
-constructor de `CfdiCreator33` estamos pasando ya el `$certificado`.
-Esto lleva a que la estructura interna del elemento `Comprobante`
-tenga en como **primer hijo** al nodo `Emisor` con los datos del certificado.
-Después se le agrega el elemento `CfdiRelacionado` al usar `addCfdiRelacionado`
-por lo que el **segundo hijo** será `CfdiRelacionados` y producirá una salida
-que no será correcta como:
-
-```xml
-<cfdi:Comprobante>
-    <cfdi:Emisor/>
-    <cfdi:CfdiRelacionados/>
-</cfdi:Comprobante>
-```
-
-Para corregir este problema (en lo que fabrico una solución) les recomiendo
-simplemente usar los nodos en el orden que deben ser creados,
-el ejemplo incorrecto quedaría como:
-
-```php
-<?php
-$certificado = new \CfdiUtils\Certificado\Certificado('... ubicación archivo CER');
-$comprobanteAtributos = [
-    'Serie' => 'XXX',
-    'Folio' => '0000123456',
-    // y otros atributos más...
-];
-// omitir el certificado en el constructor
-$creator = new \CfdiUtils\CfdiCreator33($comprobanteAtributos);
-
-$comprobante = $creator->comprobante();
-
-$comprobante->addCfdiRelacionado();
-
-$comprobante->addEmisor();
-
-// poner el certificado después de haber puesto el CfdiRelacionado
-$creator->putCertificado($certificado);
-```
+Si se está utilizando `CfdiUtils\Nodes` de forma independiente a `CfdiUtils\Elements` entonces será necesario
+establecer el orden de los nodos con el método `CfdiUtils\Nodes\Nodes::setOrder(array $order)`.
