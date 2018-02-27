@@ -16,8 +16,8 @@ Esta clase es una especie de pegamento de todas las pequeñas utilerías y estru
 - `asXml(): string`: Genera y devuelve el contenido XML de la exportación del nodo `Comprobante`.
 - `saveXml(string $filename): bool`:  Genera y almacena el contenido XML.
 - `buildCadenaDeOrigen(): string`: Construye la cadena de origen siempre que exista un resolvedor de recursos Xml.
-- `buildSumasConceptos(): SumasConceptos`: Genera un objeto de tipo `SumasConceptos` según los datos de los `Conceptos`.
-- `addSumasConceptos(int $decimals = 2, SumasConceptos $sumasConceptos = null)`: Establece los valores de `$sumasConceptos`
+- `buildSumasConceptos(int $precision = 2): SumasConceptos`: Genera un objeto de tipo `SumasConceptos` según los datos de los `Conceptos`.
+- `addSumasConceptos(SumasConceptos $sumasConceptos = null, int $precision = 2)`: Establece los valores de `$sumasConceptos`
    en el comprobante, si no se pasó el objeto entonces lo fabrica con `buildSumasConceptos()`.
 - `addSello(string $key, string $passPhrase = '')`: Realiza el procedimiento de firma con la llave primaria y
    almacena el valor de dicha llave en base64 en el atributo `Sello`.
@@ -76,7 +76,7 @@ $comprobante->addConcepto([
 
 // método de ayuda para establecer las sumas del comprobante e impuestos
 // con base en la suma de los conceptos y la agrupación de sus impuestos
-$creator->addSumasConceptos(2);
+$creator->addSumasConceptos(null, 2);
 
 // método de ayuda para generar el sello (obtener la cadena de origen y firmar con la llave privada)
 $creator->addSello('file:// ... ruta para mi archivo key convertido a PEM ...', 'contraseña de la llave');
