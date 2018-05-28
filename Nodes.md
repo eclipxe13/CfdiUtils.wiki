@@ -12,6 +12,7 @@ Su contructor admite tres parámetros:
 - `string[] $attributes`: arreglo de elementos clave/valor que serán importados como atributos
 - `string[] $nodes`: arreglo de elementos `Node` que serán importados como nodos hijo
 
+
 ### Atributos de nodos `attributes(): CfdiUtils\Nodes\Attributes`
 
 Se accesa a sus atributos utilizando la forma de arreglos de php siguiendo estas reglas básicas:
@@ -43,6 +44,7 @@ foreach ($node->attributes() as $attributeName => $attributeValue) {
 }
 ```
 
+
 ### Nodos (`children(): CfdiUtils\Nodes\Nodes`)
 
 Los nodos hijos se manejan a través de una colección de nodos `Nodes`.
@@ -53,6 +55,7 @@ Cuanto se itera el objeto en realidad se está iterando sobre la colección de n
 La clase `Node` tiene estos métodos de ayuda que sirven para trabajar directamente sobre la colección Nodes:
 - iterador: el `foreach` se realiza sobre la colección.
 - `addChild(Node $node)`: agrega un nodo en la colección.
+
 
 ### Métodos de búsqueda
 
