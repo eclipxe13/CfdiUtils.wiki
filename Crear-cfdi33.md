@@ -105,6 +105,7 @@ archivos XSD ha puesto reglas de orden de aparición de nodos.
 
 Por lo anterior esta estructura presentará error porque el nodo `Receptor`
 debe ir después del nodo `Emisor`:
+
 ```xml
 <cfdi:Comprobante>
     <cfdi:Receptor/>
@@ -113,7 +114,7 @@ debe ir después del nodo `Emisor`:
 ```
 
 Cuando se está usando el espacio de nombres `CfdiUtils\Elements` las estructuras conocen el
-orden en el que deben existir nos nodos, por lo que no es necesario preocuparse por el orden de aparición.
+orden en el que deben existir los nodos, por lo que no es necesario preocuparse por el orden de aparición.
 Esta mejora fue introducida en la versión 2.4.0.
 
 Si se está utilizando `CfdiUtils\Nodes` de forma independiente a `CfdiUtils\Elements` entonces será necesario
