@@ -87,6 +87,9 @@ $asserts->hasErrors(); // contiene si hay o no errores
 
 // método de ayuda para generar el xml y guardar los contenidos en un archivo
 $creator->saveXml('... lugar para almacenar el cfdi ...');
+
+// método de ayuda para generar el xml y retornarlo como un string
+$creator->asXml();
 ```
 
 
